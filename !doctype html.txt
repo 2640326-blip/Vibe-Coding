@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkillSwap - trade skills, not money</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF3F7;--card:#fff;--ink:#14213D;--mute:#5B6B82;--line:#D9E2EC;--teal:#0E7C86;--teal-d:#0A5D65;--amber:#F4A62A;--amber-l:#FDEFD3;--red:#C2410C;--green:#15803D;--r:14px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'DM Sans',system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:'Bricolage Grotesque','DM Sans',sans-serif;margin:0;line-height:1.15}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.sr{position:absolute;left:-9999px}
+header{background:var(--ink);color:#fff;position:sticky;top:0;z-index:5}
+.bar{max-width:1100px;margin:auto;padding:12px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.logo{font-size:1.5rem;font-weight:800}.logo span{color:var(--amber)}
+nav{display:flex;gap:4px;flex:1;flex-wrap:wrap}
+nav button{background:none;border:0;color:#C9D5E4;padding:8px 14px;border-radius:99px;cursor:pointer;font-weight:500}
+nav button.on{background:#fff;color:var(--ink)}
+.badge{background:var(--amber);color:var(--ink);border-radius:99px;padding:0 7px;font-size:.78rem;font-weight:700;margin-left:6px}
+.who{display:flex;gap:8px;align-items:center;font-size:.9rem}
+.who select{background:#22345c;color:#fff;border:1px solid #3a4f80;border-radius:8px;padding:6px 8px;max-width:170px}
+main{max-width:1100px;margin:auto;padding:24px 20px 80px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center;margin-bottom:24px}
+.hero h1{font-size:clamp(2rem,5vw,3rem);font-weight:800}
+.hero p{color:var(--mute);max-width:46ch}
+.panel{background:var(--card);border-radius:var(--r);padding:18px;border:1px solid var(--line)}
+.swap{display:flex;align-items:stretch;gap:8px}
+.swap>span{flex:1;background:var(--bg);border-radius:10px;padding:8px 10px;font-size:.78rem;color:var(--mute);display:flex;flex-direction:column}
+.swap>span b{color:var(--ink);font-size:.95rem}
+.swap>span.t{background:#DDF1F2}.swap>span.t b{color:var(--teal-d)}
+.swap>span.a{background:var(--amber-l)}
+.swap>i{align-self:center;font-style:normal;font-weight:800;color:var(--teal)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.tools input[type=search]{flex:1;min-width:220px;padding:11px 14px;border:1px solid var(--line);border-radius:99px;background:#fff}
+.tools select{padding:10px 12px;border:1px solid var(--line);border-radius:99px;background:#fff}
+.tools label{display:flex;gap:6px;align-items:center;font-size:.9rem}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;font-size:.88rem;cursor:pointer}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.82rem;margin:2px 4px 2px 0;background:#DDF1F2;color:var(--teal-d)}
+.tag.w{background:var(--amber-l);color:#8A5A00}
+.tag button{background:none;border:0;cursor:pointer;margin-left:4px;padding:0;font-weight:700;color:inherit}
+.lbl{font-size:.8rem;color:var(--mute);margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:4px}
+.card.perfect{border-color:var(--teal);box-shadow:0 0 0 2px #DDF1F2}
+.top{display:flex;gap:12px;align-items:center}
+.av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;flex:none}
+.top h3{font-size:1.1rem}.top small{color:var(--mute)}
+.bio{color:var(--mute);font-size:.92rem;margin:6px 0 0}
+.star{color:var(--amber);letter-spacing:1px}
+.pill{margin-left:auto;background:var(--teal);color:#fff;font-size:.75rem;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.pill.soft{background:var(--amber-l);color:#8A5A00}
+.meter{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;background:var(--teal)}
+.why{font-size:.85rem;color:var(--mute);margin:6px 0 0}
+.btn{border:0;border-radius:99px;padding:9px 18px;font-weight:700;cursor:pointer;background:var(--teal);color:#fff}
+.btn:hover{background:var(--teal-d)}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.bad{background:#fff;color:var(--red);border:1px solid #F1C3AE}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.card .btn{margin-top:12px;align-self:flex-start}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:20px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.stat b{font-family:'Bricolage Grotesque';font-size:1.9rem;display:block}
+.stat span{color:var(--mute);font-size:.88rem}
+h2.s{font-size:1.25rem;margin:26px 0 10px}
+.row{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:10px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.row .info{flex:1;min-width:240px}
+.row .act{display:flex;gap:8px;flex-wrap:wrap}
+.st{font-size:.78rem;font-weight:700;border-radius:99px;padding:3px 10px}
+.st.pending{background:var(--amber-l);color:#8A5A00}.st.accepted{background:#DDF1F2;color:var(--teal-d)}
+.st.completed{background:#DCF5E4;color:var(--green)}.st.rejected{background:#FBE3D8;color:var(--red)}
+.empty{color:var(--mute);background:#fff;border:1px dashed var(--line);border-radius:var(--r);padding:20px;text-align:center}
+form.f{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;display:grid;gap:12px;max-width:640px}
+form.f label,.fld{display:grid;gap:4px;font-weight:500;font-size:.92rem}
+form.f small,.fld small{color:var(--mute);font-weight:400}
+form.f input,form.f select,form.f textarea,.fld input{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.modal{position:fixed;inset:0;background:rgba(20,33,61,.55);display:grid;place-items:center;padding:16px;z-index:10}
+.modal .box{background:#fff;border-radius:var(--r);padding:22px;max-width:520px;width:100%;max-height:92vh;overflow:auto;display:grid;gap:12px}
+.msgs{display:flex;flex-direction:column;gap:8px;max-height:260px;overflow:auto;background:var(--bg);border-radius:12px;padding:10px}
+.bub{background:#fff;border-radius:12px;padding:8px 12px;max-width:85%;align-self:flex-start}
+.bub.me{background:var(--teal);color:#fff;align-self:flex-end}
+.bub small{display:block;font-size:.7rem;opacity:.7}
+.chatf{display:flex;gap:8px}.chatf input{flex:1;padding:10px 14px;border:1px solid var(--line);border-radius:99px}
+.plan{white-space:pre-wrap;background:var(--amber-l);border-radius:12px;padding:10px 12px;font-size:.9rem}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20;max-width:90vw}
+#toast.on{opacity:1}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.two{grid-template-columns:1fr}.who{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="bar" id="bar"></div></header>
+<main id="app"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+/* SkillSwap v2: profiles, accounts, smart matching, requests, chat, reviews, AI coach */
+const KEY='skillswap.v2';
+const CATS={Programming:['python','javascript','java','web','c++','react','sql','program','coding','data','app'],Design:['graphic','photoshop','figma','ui','ux','illustrat','canva','design','logo'],Video:['video','premiere','edit','animation','after effects','photography'],Marketing:['marketing','seo','social media','content','copywriting','branding'],Languages:['english','urdu','arabic','french','german','chinese','language'],Academics:['math','physics','calculus','statistics','writing','speaking','excel','research']};
+const STOP=new Set(['programming','program','development','developing','digital','skills','skill','basics','basic','course','courses','and','the','of','for','in','with']);
+const ALIAS={js:'javascript',py:'python',ps:'photoshop',ppt:'powerpoint'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eq=(a,b)=>a.toLowerCase()===b.toLowerCase();
+const uid=()=>Math.random().toString(36).slice(2,9);
+const first=u=>u.name.split(' ')[0];
+const stars=n=>{n=Math.round(n);return '\u2605'.repeat(n)+'\u2606'.repeat(5-n)};
+const ago=t=>{const m=Math.round((Date.now()-t)/6e4);if(m<1)return 'just now';if(m<60)return m+' min ago';const h=Math.round(m/60);return h<24?h+' h ago':Math.round(h/24)+' d ago'};
+const catOf=s=>{s=s.toLowerCase();for(const k in CATS)if(CATS[k].some(w=>s.includes(w)))return k;return 'Other'};
+
+/* ---------- smart matching: normalise skill names, then compare ---------- */
+const stem=w=>{if(w.length<5)return w;const s=w.replace(/(ing|ers?|ment|ies|s)$/,'');return s.length>=3?s:w};
+const tokens=s=>s.toLowerCase().replace(/c\+\+/g,'cpp').replace(/c#/g,'csharp').split(/[^a-z0-9]+/).filter(w=>w&&!STOP.has(w)).map(w=>stem(ALIAS[w]||w));
+function sim(a,b){const A=new Set(tokens(a)),B=new Set(tokens(b));if(!A.size||!B.size)return eq(a,b)?1:0;let n=0;A.forEach(t=>{if(B.has(t))n++});return 2*n/(A.size+B.size)}
+function pairs(from,to){const out=[];from.forEach(x=>{let best=null;to.forEach(y=>{const s=sim(x,y);if(s>=.7&&(!best||s>best.s))best={from:x,to:y,s}});if(best)out.push(best)});return out.sort((p,q)=>q.s-p.s)}
+function match(a,b){const give=pairs(a.offered,b.wanted),get=pairs(b.offered,a.wanted);
+ const fit=Math.round(((give[0]?give[0].s:0)+(get[0]?get[0].s:0))/2*100);return{give,get,fit,mutual:!!(give.length&&get.length)}}
+function explain(b,m){
+ if(m.mutual)return `Balanced swap: you can teach ${m.give[0].from} (${first(b)} wants ${m.give[0].to}) and ${first(b)} can teach you ${m.get[0].from}.`;
+ if(m.get.length)return `${first(b)} can teach you ${m.get[0].from}, but is not looking for anything you offer yet.`;
+ if(m.give.length)return `${first(b)} wants to learn ${m.give[0].from}, which you offer, but has nothing on your learning list yet.`;
+ return '';
+}
+
+/* ---------- data ---------- */
+const U=(id,name,dept,sem,bio,avail,offered,wanted)=>({id,name,email:id+'@students.demo',demo:true,dept,sem,bio,avail,offered,wanted,joined:Date.now()});
+function seed(){const D=864e5,t=Date.now();return{me:null,users:[
+U('u1','Ayesha Khan','Computer Science','4th','Loves clean code and late-night debugging.','Weekday evenings',['Python Programming','SQL'],['Graphic Designing','Public Speaking']),
+U('u2','Bilal Ahmed','Software Engineering','6th','Freelance designer who wants to start coding.','Weekends',['Graphic Design','Figma'],['Python','Digital Marketing']),
+U('u3','Hira Siddiqui','Business Administration','2nd','Runs a small campus brand page.','Flexible',['Digital Marketing','Social Media'],['Video Editing','JavaScript']),
+U('u4','Usman Raza','Media Sciences','4th','Edits reels and short films.','Weekday evenings',['Video Editing','Photography'],['Marketing','Graphic Designing']),
+U('u5','Sana Malik','Computer Science','6th','Frontend developer in the making.','Weekends',['JavaScript','React'],['Video Editing','English Speaking']),
+U('u6','Daniyal Shah','Aerospace Engineering','8th','Math tutor, always up for a study swap.','Flexible',['Calculus','Physics'],['Python Programming','Figma']),
+U('u7','Maryam Tariq','English Literature','4th','Writer and debate champion.','Weekday evenings',['English Speaking','Content Writing'],['Calculus','Photography']),
+U('u8','Zain Ali','Computer Science','2nd','Curious about everything creative.','Flexible',['Excel','Web Development'],['Content Writing','SQL'])],
+requests:[
+{id:'r1',from:'u2',to:'u1',give:'Graphic Design',get:'Python',msg:'Let us swap, I can teach you Photoshop basics!',status:'pending',at:t-D,chat:[]},
+{id:'r2',from:'u4',to:'u3',give:'Video Editing',get:'Digital Marketing',msg:'Happy to meet twice a week.',status:'accepted',at:t-2*D,chat:[{from:'u4',text:'Hi Hira! Ready for our first session?',at:t-D}]},
+{id:'r3',from:'u1',to:'u8',give:'SQL',get:'Web Development',msg:'',status:'completed',at:t-9*D,chat:[],reviews:{u1:{stars:5,text:'Zain explained HTML and CSS really clearly.'},u8:{stars:4,text:'Great SQL basics, patient teacher.'}}},
+{id:'r4',from:'u6',to:'u2',give:'Physics',get:'Figma',msg:'',status:'completed',at:t-7*D,chat:[],reviews:{u2:{stars:5,text:'Daniyal made physics finally make sense.'},u6:{stars:4,text:'Good Figma walkthrough.'}}},
+{id:'r5',from:'u7',to:'u3',give:'English Speaking',get:'Social Media',msg:'',status:'completed',at:t-5*D,chat:[],reviews:{u3:{stars:5,text:'Loved the debate practice sessions.'}}}]}}
+let db=null;try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!db||!Array.isArray(db.users)||!Array.isArray(db.requests))db=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
+let ui={view:'market',q:'',cat:'All',sort:'best',perfect:false,modal:null,auth:'in',draft:null,focus:null,busy:false};
+const user=id=>db.users.find(u=>u.id===id);
+const me=()=>user(db.me);
+const req=id=>db.requests.find(r=>r.id===id);
+const hue=n=>[...n].reduce((a,c)=>a+c.charCodeAt(0),0)*37%360;
+const av=u=>`<div class="av" style="background:hsl(${hue(u.name)} 45% 38%)" aria-hidden="true">${esc(u.name.split(' ').map(w=>w[0]).slice(0,2).join(''))}</div>`;
+const tg=(a,w)=>a.map(s=>`<span class="tag ${w?'w':''}">${esc(s)}</span>`).join('')||'<span class="lbl">None yet</span>';
+function rating(id){let n=0,t=0;db.requests.forEach(r=>{if(r.status!=='completed'||!r.reviews)return;for(const k in r.reviews){const other=k===r.from?r.to:r.from;if(other===id){n++;t+=r.reviews[k].stars}}});return{n,avg:n?t/n:0}}
+const swaps=id=>db.requests.filter(r=>r.status==='completed'&&(r.from===id||r.to===id)).length;
+const busyWith=(a,b)=>db.requests.find(r=>['pending','accepted'].includes(r.status)&&((r.from===a&&r.to===b)||(r.from===b&&r.to===a)));
+const incoming=()=>db.requests.filter(r=>r.to===db.me&&r.status==='pending');
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
+async function hash(pw,salt){const s=salt+':'+pw;
+ if(typeof
